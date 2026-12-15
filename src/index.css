@@ -1,0 +1,225 @@
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens — Al Ahmari Used Cars brand (taken from the Flutter app)  */
+/* ------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Poppins', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand coral-red (kPrimaryColor #F14E62) */
+  --color-brand-50: #fef2f3;
+  --color-brand-100: #fde3e6;
+  --color-brand-200: #fbcbd1;
+  --color-brand-300: #f8a3ae;
+  --color-brand-400: #f46f80;
+  --color-brand-500: #f14e62;
+  --color-brand-600: #dd2f46;
+  --color-brand-700: #ba2337;
+  --color-brand-800: #9b2033;
+  --color-brand-900: #841f31;
+
+  /* Near-black used for the public site bars (#111111 / #222222) */
+  --color-ink-900: #111111;
+  --color-ink-800: #222222;
+  --color-ink-700: #2f3238;
+
+  /* Sidebar icon accent (Colors.lightBlue) */
+  --color-accent-500: #03a9f4;
+  --color-accent-600: #0288d1;
+
+  /* Surfaces */
+  --color-canvas: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-line: #e7e9ee;
+
+  --radius-card: 0.875rem;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
+  --shadow-pop: 0 12px 32px -8px rgb(16 24 40 / 0.18), 0 4px 8px -4px rgb(16 24 40 / 0.08);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-canvas font-sans text-[14px] text-slate-800;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight text-slate-900;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
+  ::selection {
+    @apply bg-brand-100 text-brand-900;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-card)];
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-medium text-slate-700;
+  }
+  .input {
+    @apply h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-[14px] text-slate-900 shadow-xs transition
+      placeholder:text-slate-400 hover:border-slate-300 focus:border-brand-400 focus:ring-4 focus:ring-brand-100 focus:outline-none
+      disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500;
+  }
+  .input-error {
+    @apply border-rose-400 focus:border-rose-400 focus:ring-rose-100;
+  }
+  .table-base {
+    @apply w-full border-separate border-spacing-0 text-left text-[13px];
+  }
+  .table-base thead th {
+    @apply sticky top-0 z-10 border-b border-line bg-white/95 px-4 py-3 text-[11px] font-semibold tracking-[0.08em] whitespace-nowrap text-slate-400 uppercase backdrop-blur first:pl-5 last:pr-5 sm:first:pl-6 sm:last:pr-6;
+  }
+  .table-base tbody td {
+    @apply border-b border-line/70 px-4 py-3.5 align-middle text-slate-700 first:pl-5 last:pr-5 sm:first:pl-6 sm:last:pr-6;
+  }
+  .table-base tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .table-base tbody tr {
+    @apply transition-colors hover:bg-brand-50/30;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Marketing-site motion primitives                                   */
+/* ------------------------------------------------------------------ */
+@keyframes kenburns {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.16);
+  }
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-kenburns {
+  animation: kenburns 11s ease-out alternate infinite;
+}
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-fade-in {
+  animation: fade-in 0.9s ease both;
+}
+.animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+/* Hero slide content: staggered entrance driven by inline --d delay. */
+.hero-enter {
+  opacity: 0;
+  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hero-enter {
+    opacity: 1;
+  }
+}
+
+/* Thin, unobtrusive scrollbars for the wide data tables */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd2dc transparent;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  /* When an invoice preview is open, print only the invoice. */
+  body:has(#invoice-print) * {
+    visibility: hidden;
+  }
+  body:has(#invoice-print) #invoice-print,
+  body:has(#invoice-print) #invoice-print * {
+    visibility: visible;
+  }
+  #invoice-print {
+    position: fixed;
+    inset: 0;
+    padding: 24px;
+  }
+}
